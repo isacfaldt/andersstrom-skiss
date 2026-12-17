@@ -1,0 +1,110 @@
+(function () {
+  'use strict';
+
+  /* Mobile nav */
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  /* Soft reveal on scroll */
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+  } else {
+    rv.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* Bookshelf. All text below is taken from andersstrom.se. */
+  var BOOKS = {
+    investeringsboken: {
+      title: 'Investeringsboken, din guide till ekonomiskt oberoende',
+      meta: 'Lind & Co · Ny utökad utgåva 2023',
+      press: 'Långsäljare, tredje tryckningen. Boken fortsätter att sälja i backlist, vilket är ovanligt på dagens nyhetsinriktade bokmarknad.',
+      href: 'bocker.html#investeringsboken'
+    },
+    kamprad: {
+      title: 'Fenomenet Ingvar Kamprad, en bok om hans liv',
+      meta: 'Ekerlids förlag · 2018',
+      press: '”Dåligt självförtroende drev Kamprad.” <em>DI Weekend</em>',
+      href: 'bocker.html#kamprad'
+    },
+    familjer: {
+      title: 'Sveriges mäktigaste familjer, företagen, människorna, pengarna',
+      meta: 'Lind & Co · 2017',
+      press: '”Sveriges rikaste familjer kartlagda.” <em>Dagens Nyheter</em>',
+      href: 'bocker.html#familjer'
+    },
+    pantbanken: {
+      title: 'Ovärderliga värderingar. Pantbanken Sverige, de första 150 åren',
+      meta: 'Pantbanken Sverige och RBK · 2016',
+      press: 'Manus av Anders Ström. Fakta varvas med minnen och berättelser om ett anrikt pantbanksföretags framväxt.',
+      href: 'bocker.html#pantbanken'
+    },
+    aktiespararna: {
+      title: 'Aktiespararna 50 år 1966 till 2016',
+      meta: 'Aktiespararna · 2016',
+      press: 'Jubileumsbok där Anders är en av två huvudförfattare. Om människorna, affärerna, fajterna och lärandet.',
+      href: 'bocker.html#aktiespararna'
+    },
+    dosomething: {
+      title: 'Do something before you die, en social entreprenörs långa resa',
+      meta: 'Nike Publishing',
+      press: 'En berörande personlig berättelse om att allt är möjligt tills motsatsen är bevisad. Säljs signerad direkt av författaren.',
+      href: 'bocker.html#dosomething'
+    }
+  };
+
+  var shelf = document.getElementById('shelf');
+  var info = document.getElementById('shelf-info');
+  if (shelf && info) {
+    var books = Array.prototype.slice.call(shelf.querySelectorAll('.book'));
+    var current = null;
+    var closeTimer = null;
+
+    function render(key) {
+      var b = BOOKS[key];
+      if (!b) return;
+      info.innerHTML =
+        '<div><p class="si-title">' + b.title + '</p>' +
+        '<p class="si-meta">' + b.meta + '</p>' +
+        '<p class="si-press">' + b.press + '</p></div>' +
+        '<a class="si-link" href="' + b.href + '">Läs om boken</a>';
+    }
+
+    function open(btn) {
+      clearTimeout(closeTimer);
+      if (current === btn) return;
+      books.forEach(function (x) { x.classList.toggle('open', x === btn); });
+      current = btn;
+      render(btn.getAttribute('data-book'));
+    }
+
+    function closeSoon() {
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () {
+        books.forEach(function (x) { x.classList.remove('open'); });
+        current = null;
+      }, 900);
+    }
+
+    books.forEach(function (btn) {
+      btn.addEventListener('mouseenter', function () { open(btn); });
+      btn.addEventListener('focus', function () { open(btn); });
+      btn.addEventListener('click', function () {
+        if (current === btn) { window.location.href = BOOKS[btn.getAttribute('data-book')].href; }
+        else { open(btn); }
+      });
+    });
+    shelf.addEventListener('mouseleave', closeSoon);
+  }
+})();
