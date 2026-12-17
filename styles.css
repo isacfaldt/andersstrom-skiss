@@ -390,6 +390,7 @@ button { font: inherit; color: inherit; }
 .press-grid .pabout { font-size: 13px; color: var(--mute); margin-top: auto; }
 
 /* Uppdrag */
+#uppdrag { scroll-margin-top: 60px; }
 .services { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
 .services-lead h2 { margin-bottom: 20px; }
 .services-lead p { font-size: 17px; max-width: 420px; }
