@@ -135,55 +135,25 @@ button { font: inherit; color: inherit; }
   perspective: 1600px;
   margin: 0 auto;
   width: min(100%, 900px);
-  min-height: 520px;
+  min-height: 560px;
   text-decoration: none;
 }
-.spread {
-  position: absolute;
-  left: 50%; top: 56px;
-  transform: translateX(-50%);
-  width: 760px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  text-align: left;
-  pointer-events: none;
-}
-.page {
-  background: var(--paper-2);
-  height: 430px;
-  overflow: hidden;
-  padding: 44px 40px 40px;
-  color: #3A3935;
-  font-family: var(--serif);
-  font-size: 14.5px;
-  line-height: 1.6;
-  border: 1px solid var(--hair);
-}
-.page p { margin: 0 0 10px; }
-.page-l { border-right: 0; text-align: center; padding: 110px 196px 40px 30px; }
-.page-r { border-left: 0; padding: 52px 30px 30px 176px; font-size: 14px; line-height: 1.55; }
-.pg-author { font-family: var(--sans); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); margin-bottom: 26px !important; }
-.pg-title { font-size: 26px; line-height: 1.1; color: var(--ink); margin-bottom: 10px !important; }
-.pg-title span { display: block; }
-.pg-sub { font-style: italic; font-size: 14.5px; margin-bottom: 70px !important; }
-.pg-pub { font-family: var(--sans); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
-.pg-kicker { font-family: var(--sans); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); margin-bottom: 18px !important; }
 .hero-pub { margin-top: 18px; font-size: 14px; color: var(--mute); }
 .hero-pub a { color: var(--mute); }
 .hero-pub a:hover { color: var(--ink); }
 .book3 {
-  --w: 300px;
-  --d: 38px;
+  --w: 340px;
+  --d: 40px;
   position: relative;
   z-index: 2;
   width: var(--w);
   aspect-ratio: 600 / 926;
   transform-style: preserve-3d;
   transform: rotateY(-22deg) rotateX(2deg);
-  transition: transform 1.2s var(--ease);
+  transition: transform 1.4s var(--ease);
+  will-change: transform;
 }
-.hero-book:hover .book3 { transform: rotateY(-12deg) rotateX(1deg); }
+.hero-book.live .book3 { transition: transform .35s ease-out; }
 .book3 .face { position: absolute; inset: 0; backface-visibility: hidden; }
 .book3 .front { transform: translateZ(calc(var(--d) / 2)); border-radius: 2px 6px 6px 2px; overflow: hidden; }
 .book3 .front img { width: 100%; height: 100%; object-fit: cover; }
@@ -371,6 +341,22 @@ button { font: inherit; color: inherit; }
   object-fit: cover;
   margin-bottom: 26px;
 }
+.portrait-lg { width: 200px; height: 200px; border-radius: 2px; }
+.about-home {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+  border-top: 1px solid var(--hair);
+  padding-top: clamp(48px, 6vw, 80px);
+}
+.about-home-img img { width: 100%; height: auto; display: block; border-radius: 2px; }
+.about-home-text h2 { margin: 0 0 24px; }
+.about-home-text p { font-size: 17px; }
+.about-home-text .credit { font-size: 13px; color: var(--mute); margin: 18px 0 0; }
+.texts-row { margin-top: clamp(56px, 7vw, 96px); }
+.text-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+.text-cols li:first-child, .text-cols li:nth-child(2) { padding-top: 0; }
 .text-list { list-style: none; margin: 0; padding: 0; }
 .text-list li { padding: 18px 0; border-bottom: 1px solid var(--hair); }
 .text-list li:first-child { padding-top: 0; }
@@ -510,8 +496,10 @@ button { font: inherit; color: inherit; }
   .services { grid-template-columns: 1fr; gap: 28px; }
   .press-grid { grid-template-columns: 1fr; }
   .press-grid li { padding: 22px 0; }
-  .spread { width: 640px; }
-  .page-r { padding-left: 150px; }
+  .about-home { grid-template-columns: 1fr; gap: 36px; }
+  .about-home-img img { max-width: 420px; }
+  .text-cols { grid-template-columns: 1fr; }
+  .text-cols li:nth-child(2) { padding-top: 18px; }
   .shelf-wrap { grid-template-columns: 1fr; }
   .shelf-info { padding: 24px 0 28px; min-height: 0; }
 }
@@ -528,7 +516,6 @@ button { font: inherit; color: inherit; }
   .hero h1 { margin-bottom: 36px; }
   .hero h1 br { display: none; }
   .book3 { --w: 220px; --d: 28px; }
-  .spread { display: none; }
   .hero-book { min-height: 0; }
   .swipe-hint { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); margin: 0 0 14px; }
   .hero-after p.lede { font-size: 19px; }

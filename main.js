@@ -108,3 +108,29 @@
     shelf.addEventListener('mouseleave', closeSoon);
   }
 })();
+
+// Hero book follows the pointer (desktop only, respects reduced motion)
+(function () {
+  var wrap = document.querySelector('.hero-book');
+  var book = wrap && wrap.querySelector('.book3');
+  if (!book) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.matchMedia('(hover: none)').matches) return;
+  var raf = null, tx = -22, ty = 2;
+  function apply() {
+    raf = null;
+    book.style.transform = 'rotateY(' + tx.toFixed(2) + 'deg) rotateX(' + ty.toFixed(2) + 'deg)';
+  }
+  document.addEventListener('mousemove', function (e) {
+    var r = wrap.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var dx = (e.clientX - cx) / (window.innerWidth / 2);
+    var dy = (e.clientY - cy) / (window.innerHeight / 2);
+    dx = Math.max(-1, Math.min(1, dx)); dy = Math.max(-1, Math.min(1, dy));
+    tx = -22 + dx * 14;
+    ty = 2 - dy * 6;
+    wrap.classList.add('live');
+    if (!raf) raf = requestAnimationFrame(apply);
+  });
+})();
