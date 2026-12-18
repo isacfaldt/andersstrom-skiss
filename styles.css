@@ -126,9 +126,11 @@ button { font: inherit; color: inherit; }
 .nav-toggle span { display: block; width: 22px; height: 1.5px; background: var(--ink); margin: 5px 0; }
 
 /* Hero */
-.hero { padding: clamp(56px, 8vw, 96px) 0 0; text-align: center; }
-.hero h1 { max-width: 720px; margin: 0 auto 48px; }
+.hero { padding: clamp(56px, 8vw, 96px) 0 0; text-align: center; position: relative; overflow: clip; }
+.hero h1 { max-width: 900px; margin: 0 auto 48px; font-size: clamp(34px, 3.6vw, 50px); position: relative; z-index: 1; }
+.home .site-header { background: color-mix(in srgb, var(--paper-3) 92%, transparent); }
 .hero-book {
+  --split: 190px;
   position: relative;
   display: flex;
   justify-content: center;
@@ -139,8 +141,20 @@ button { font: inherit; color: inherit; }
   min-height: 560px;
   text-decoration: none;
 }
+.hero-book::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  top: -100vh;
+  bottom: var(--split);
+  background: var(--paper-3);
+  pointer-events: none;
+}
 .spread {
   position: absolute;
+  z-index: 1;
   left: 50%; top: 40px;
   transform: translateX(-50%);
   width: 820px;
@@ -564,7 +578,7 @@ button { font: inherit; color: inherit; }
   .hero h1 { margin-bottom: 36px; }
   .hero h1 br { display: none; }
   .book3 { --w: 220px; --d: 28px; }
-  .hero-book { min-height: 0; }
+  .hero-book { min-height: 0; --split: 120px; }
   .swipe-hint { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); margin: 0 0 14px; }
   .hero-after p.lede { font-size: 19px; }
   .shelf, .shelf-info, .shelf-hint { display: none; }
