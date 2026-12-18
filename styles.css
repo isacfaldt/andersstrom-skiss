@@ -1,10 +1,10 @@
 :root {
-  --paper: #F6F3EC;
-  --paper-2: #FBF9F4;
-  --paper-3: #EEE9DE;
+  --paper: #FBF9F4;
+  --paper-2: #FDFCF9;
+  --paper-3: #F3EFE6;
   --ink: #17181A;
   --mute: #6B6760;
-  --hair: #D9D4C9;
+  --hair: #DED9CE;
   --accent: #D9A826;
   --accent-ink: #8A6A10;
   --serif: 'Source Serif 4', 'Iowan Old Style', Georgia, serif;
@@ -264,7 +264,7 @@ button { font: inherit; color: inherit; }
 
 /* Bookshelf */
 .shelf-section { background: var(--paper-3); padding-bottom: clamp(56px, 7vw, 88px); margin-top: clamp(64px, 9vw, 120px); padding-top: clamp(56px, 7vw, 88px); }
-.shelf-section .section-head { border-bottom-color: #DAD3C4; }
+.shelf-section .section-head { border-bottom-color: #DED9CE; }
 .shelf-wrap {
   position: relative;
   display: grid;
