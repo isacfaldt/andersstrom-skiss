@@ -25,8 +25,8 @@
     <nav class="nav" id="nav">
       <a href="index.html">Start</a>
       <a href="bocker.html">Böcker</a>
-      <a href="om-anders.html">Om Anders</a>
-      <a href="texter.html">Texter</a>
+      <a href="#" data-soon="Om Anders">Om Anders</a>
+      <a href="#" data-soon="Texter">Texter</a>
       <a href="index.html#uppdrag">Uppdrag</a>
       <a href="kontakt.html" aria-current="page">Kontakt</a>
     </nav>
@@ -50,6 +50,12 @@
 </section>
 
 </main>
+
+<dialog class="soon" id="soon">
+  <p class="soon-k">Skiss</p>
+  <p class="soon-t"><span id="soon-name">Sidan</span> kommer i det färdiga bygget.</p>
+  <button type="button" class="btn btn-quiet" id="soon-close">Stäng</button>
+</dialog>
 
 <footer class="site-footer">
   <div class="wrap">

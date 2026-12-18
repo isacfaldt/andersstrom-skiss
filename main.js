@@ -134,3 +134,19 @@
     if (!raf) raf = requestAnimationFrame(apply);
   });
 })();
+
+// Skiss: sidor som inte är byggda visar en ruta
+(function () {
+  var dlg = document.getElementById('soon');
+  if (!dlg || !dlg.showModal) return;
+  var name = document.getElementById('soon-name');
+  document.querySelectorAll('[data-soon]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      name.textContent = a.getAttribute('data-soon');
+      dlg.showModal();
+    });
+  });
+  document.getElementById('soon-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
