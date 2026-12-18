@@ -89,12 +89,10 @@
       render(btn.getAttribute('data-book'));
     }
 
+    var defaultBtn = shelf.querySelector('.book[data-book="kamprad"]') || books[0];
     function closeSoon() {
       clearTimeout(closeTimer);
-      closeTimer = setTimeout(function () {
-        books.forEach(function (x) { x.classList.remove('open'); });
-        current = null;
-      }, 900);
+      closeTimer = setTimeout(function () { open(defaultBtn); }, 1200);
     }
 
     books.forEach(function (btn) {
@@ -106,6 +104,8 @@
       });
     });
     shelf.addEventListener('mouseleave', closeSoon);
+    render(defaultBtn.getAttribute('data-book'));
+    setTimeout(function () { if (!current) open(defaultBtn); }, 700);
   }
 })();
 
